@@ -543,7 +543,7 @@ function buildEvaluationHub(catalog) {
     const primary=list(board.columns)[0];
     if(!primary)continue;
     const id='frontier::'+board.id;
-    boards.push({id,name:board.name,benchmark_id:board.benchmark_id,version:board.version||board.name,assessment:'capabilities',metric:primary.label,unit:primary.unit,direction:metricDirection(primary),target:metricTarget(primary),report_kind:board.report_kind,source_revision:board.source_revision,source_table:board.source_table,source_sha256:board.source_sha256,
+    boards.push({id,name:board.name,benchmark_id:board.benchmark_id,version:board.version||board.name,assessment:board.assessment||'capabilities',metric:primary.label,unit:primary.unit,direction:metricDirection(primary),target:metricTarget(primary),report_kind:board.report_kind,source_revision:board.source_revision,source_table:board.source_table,source_sha256:board.source_sha256,
       source_id:'frontier::'+board.id,source_url:board.source?.url,source:{name:board.source?.label||'公开报告',url:board.source?.url},score_date:null,reported_score_date:board.score_date??null,has_row_run_dates:list(board.rows).some(row=>row.run_date),
       retrieved_at:board.retrieved_at||catalog.frontier.reviewed_at,data_updated_at:board.source_updated_at,protocol:board.protocol,metric_note:board.metric_note,
       task_count:board.task_count,trials_per_task:board.trials_per_task,task_matrix:board.task_matrix,api_source:board.api_source,
@@ -553,7 +553,7 @@ function buildEvaluationHub(catalog) {
       domain_metrics:row.domain_metrics,trial_count:row.trial_count,passes:row.values?.passes,task_count:board.task_count,trials_per_task:board.trials_per_task,
       evaluation_coverage:row.evaluation_coverage,confidence_interval:row.confidence_interval,direction:metricDirection(primary),target:metricTarget(primary),report_kind:board.report_kind,source_revision:board.source_revision,source_table:row.source_table||board.source_table,source_sha256:row.source_sha256||board.source_sha256,
       score:typeof row.values?.[primary.key]==='number'&&Number.isFinite(row.values[primary.key])?row.values[primary.key]:null,
-      metric:primary.label,unit:primary.unit,decimals:primary.decimals,version:board.version||board.name,assessment:'capabilities',source_id:'frontier::'+board.id,
+      metric:primary.label,unit:primary.unit,decimals:primary.decimals,version:board.version||board.name,assessment:board.assessment||'capabilities',source_id:'frontier::'+board.id,
       source_url:board.source?.url,score_date:row.run_date??null,run_date:row.run_date??null,reported_score_date:board.score_date??null,data_updated_at:board.source_updated_at,retrieved_at:row.retrieved_at||board.retrieved_at||catalog.frontier.reviewed_at,source_note:typeof row.source_note==='string'?row.source_note:'',protocol:board.protocol,
       secondary:list(board.columns).slice(1).map(column=>({label:column.label,value:row.values?.[column.key]??null,unit:column.unit,decimals:column.decimals,direction:column.direction||'none',target:metricTarget(column)}))}));
   }
