@@ -588,7 +588,10 @@ function hubSourceLink(url,text='原始来源') {
 function hubCoverage(row) {
   if(Number.isInteger(row.task_count)&&Number.isInteger(row.trials_per_task)&&row.task_count*row.trials_per_task===row.trial_count)return `${row.task_count} 任务 × ${row.trials_per_task} 次试验`;
   const evaluations=row.evaluation_coverage;
-  if(evaluations)return `${evaluations.observed}/${evaluations.total} ${evaluations.unit==='questions'?'题目覆盖':'计分任务'}`;
+  if(evaluations){
+    const unitLabels={questions:'题目覆盖',tasks:'计分任务',materials:'材料覆盖',queries:'查询覆盖'};
+    return `${evaluations.observed}/${evaluations.total} ${unitLabels[evaluations.unit]||evaluations.unit}`;
+  }
   const c=row.coverage;
   return c&&Number.isFinite(c.observed)&&Number.isFinite(c.total)?`${c.observed}/${c.total} 项套件覆盖`:'仅此公开报告';
 }
